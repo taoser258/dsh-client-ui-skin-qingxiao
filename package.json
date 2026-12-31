@@ -1,7 +1,7 @@
 {
   "name": "@taosee258/dsh-client-ui-skin-qingxiao",
-  "description": "Qingxiao (Wuthering Waves) themed skin with ice-blue/jade/moon-white palette, sword-light motes and user-swappable background for the dsh web GUI",
-  "version": "0.8.9",
+  "description": "清宵 DSH 主题皮肤与 Live2D 桌宠融合插件：冰蓝青碧主题、画卷与流光、三形态桌宠、点击互动与会话反馈",
+  "version": "1.3.2",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -15,11 +15,18 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "inject": [],
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-session"
+      ],
       "platform": "web",
       "immediately": true,
-      "version": "0.1.0-rc.6 - 0.2.2-rc.5"
+      "version": "0.2.2-rc.3 || 0.3.0-rc.4 || 0.4.0-rc.1 || 0.4.0-rc.2"
     }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.2.2-rc.3 || 0.3.0-rc.4 || 0.4.0-rc.1 || 0.4.0-rc.2"
   },
   "license": "CC-BY-NC-SA-4.0",
   "repository": {
@@ -31,19 +38,51 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.6 <0.1.1-0 || >=0.1.1-rc.1 <0.2.0-0 || >=0.2.0-rc.0 <0.2.3-0",
-    "@deepseek-ai/dsh-host-webserver": ">=0.1.0-rc.6 <0.1.1-0 || >=0.1.1-rc.1 <0.2.0-0 || >=0.2.0-rc.0 <0.2.3-0",
-    "react": "^18.2.0"
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.3 || 0.3.0-rc.4 || 0.4.0-rc.1 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.3 || 0.3.0-rc.4 || 0.4.0-rc.1 || 0.4.0-rc.2",
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "lib/pet-routes.js",
+    "lib/pet-settings.js",
+    "lib/pet-cursor.js",
+    "lib/pet-cursor-win.ps1",
+    "lib/pet-desktop-settings.js",
+    "lib/pet-desktop-controller.js",
+    "lib/pet-monitors.js",
+    "lib/pet-monitors-win.ps1",
+    "desktop",
+    "bin",
     "cordis.patch.yml",
     "skin.json",
     "assets",
     "preview/screen-dark.png",
     "preview/screen-light.png",
+    "preview/pet-menu-dark.png",
+    "preview/pet-settings-light.png",
+    "preview/pet-trial-light.png",
+    "preview/pet-trial-tools.png",
     "LICENSE",
+    "LICENSE-pet-code",
+    "NOTICE-pet.md",
+    "PROVENANCE-pet.md",
+    "CHANGELOG.md",
+    "RELEASE-0.7.1.md",
+    "RELEASE-0.8.2.md",
+    "RELEASE-0.8.3.md",
+    "RELEASE-0.8.4.md",
+    "RELEASE-0.8.9.md",
+    "RELEASE-1.0.0.md",
+    "RELEASE-1.1.0.md",
+    "RELEASE-1.2.0.md",
+    "RELEASE-1.3.0.md",
+    "RELEASE-1.3.1.md",
+    "RELEASE-1.3.2.md",
     "README.md"
   ]
 }

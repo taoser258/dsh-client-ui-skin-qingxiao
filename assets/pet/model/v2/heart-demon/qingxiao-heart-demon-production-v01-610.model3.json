@@ -1,0 +1,91 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "qingxiao-heart-demon-production-v01-610.moc3",
+    "Textures": [
+      "qingxiao-heart-demon-production-v01-610.1024/texture_00.png"
+    ],
+    "DisplayInfo": "qingxiao-heart-demon-production-v01-610.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motion-Idle.motion3.json"
+        }
+      ],
+      "Blink": [
+        {
+          "File": "motion-Blink.motion3.json"
+        }
+      ],
+      "Nod": [
+        {
+          "File": "motion-Nod.motion3.json"
+        }
+      ],
+      "Shake": [
+        {
+          "File": "motion-Shake.motion3.json"
+        }
+      ],
+      "Talk": [
+        {
+          "File": "motion-Talk.motion3.json"
+        }
+      ],
+      "Greeting": [
+        {
+          "File": "motion-Greeting.motion3.json"
+        }
+      ],
+      "Thinking": [
+        {
+          "File": "motion-Thinking.motion3.json"
+        }
+      ],
+      "Complete": [
+        {
+          "File": "motion-Complete.motion3.json"
+        }
+      ]
+    },
+    "Expressions": [
+      {
+        "Name": "calm",
+        "File": "expression-calm.exp3.json"
+      },
+      {
+        "Name": "focused",
+        "File": "expression-focused.exp3.json"
+      },
+      {
+        "Name": "thinking",
+        "File": "expression-thinking.exp3.json"
+      },
+      {
+        "Name": "surprised",
+        "File": "expression-surprised.exp3.json"
+      },
+      {
+        "Name": "troubled",
+        "File": "expression-troubled.exp3.json"
+      },
+      {
+        "Name": "sleepy",
+        "File": "expression-sleepy.exp3.json"
+      },
+      {
+        "Name": "smile",
+        "File": "expression-smile.exp3.json"
+      }
+    ]
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ]
+}

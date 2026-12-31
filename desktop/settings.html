@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>清宵桌宠设置</title>
+  <link rel="stylesheet" href="/qx-pet/settings.css">
+  <link rel="stylesheet" href="/qx-pet/select-control.css">
+  <script src="/qx-pet/settings-bridge.js"></script>
+  <script type="module" src="/qx-pet/settings.js"></script>
+</head>
+<body data-form="base">
+  <aside aria-label="形态预览">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <button type="button" id="preview" aria-label="预览打招呼动作" title="点击角色，预览打招呼动作" disabled>
+      <span id="loading">正在描画…</span>
+    </button>
+    <div class="caption">
+      <span id="form-name">基础形态</span>
+      <button type="button" id="open-trial">试用小屋</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="title-block">
+        <h1>桌宠设置</h1>
+        <p>外观、行为与桌面窗口统一在这里调整。</p>
+      </div>
+      <button type="button" id="close" aria-label="关闭设置" title="关闭设置">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </header>
+
+    <nav role="tablist" aria-label="设置分类">
+      <button type="button" role="tab" id="tab-look" aria-controls="look" aria-selected="true">外观</button>
+      <button type="button" role="tab" id="tab-rest" aria-controls="rest" tabindex="-1" aria-selected="false">待机</button>
+      <button type="button" role="tab" id="tab-react" aria-controls="react" tabindex="-1" aria-selected="false">互动</button>
+      <button type="button" role="tab" id="tab-system" aria-controls="system" tabindex="-1" aria-selected="false">桌面</button>
+    </nav>
+
+    <form id="settings" autocomplete="off">
+      <section role="tabpanel" id="look" aria-labelledby="tab-look">
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>显示位置</h2>
+            <p>选择桌宠停留在 DSH 窗口内，还是出现在电脑桌面任意位置。</p>
+          </div>
+          <div class="display-mode" role="radiogroup" aria-label="桌宠显示位置">
+            <label><input type="radio" name="displayMode" value="window" checked><span>DSH 窗口内</span></label>
+            <label><input type="radio" name="displayMode" value="desktop"><span>电脑任意位置</span></label>
+          </div>
+          <p id="display-mode-note" class="info-strip">窗口模式只在 DSH 工作区右下角显示；桌面模式会启动透明置顶的独立桌宠窗口。</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>角色外观</h2>
+            <p>形态、大小与透明度会立即反映在左侧预览中。</p>
+          </div>
+          <div class="shape" role="radiogroup" aria-label="形态">
+            <label><input type="radio" name="form" value="base" checked><span>基础形态</span></label>
+            <label><input type="radio" name="form" value="heart-demon"><span>心魔</span></label>
+            <label><input type="radio" name="form" value="ephemeral"><span>昙体仙身</span></label>
+          </div>
+          <label class="range" for="height">
+            <span>角色大小</span>
+            <input id="height" name="height" type="range" min="120" max="400" step="10" value="200">
+            <output id="height-value" for="height">200 px</output>
+          </label>
+          <label class="range" for="opacity">
+            <span>不透明度</span>
+            <input id="opacity" name="opacity" type="range" min="30" max="100" step="5" value="100">
+            <output id="opacity-value" for="opacity">100%</output>
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>位置与锁定</h2>
+            <p>窗口模式按角落停靠；桌面模式可在下方按屏幕与九宫格精确摆放。</p>
+          </div>
+          <label class="row" for="corner">
+            <span>停靠位置</span><i class="dock-map" aria-hidden="true"></i>
+            <select id="corner" name="corner">
+              <option value="br">右下角</option>
+              <option value="bl">左下角</option>
+              <option value="tr">右上角</option>
+              <option value="tl">左上角</option>
+            </select>
+          </label>
+          <label class="row" for="locked">
+            <span>锁定位置</span><input id="locked" name="locked" type="checkbox" role="switch">
+          </label>
+          <button id="reset-position" class="link" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 9V3m0 6h6M3.4 8.5a9 9 0 1 1-.1 6.5"/></svg>移回主屏右下角
+          </button>
+          <details class="fine-card" id="precision">
+            <summary>精确摆放</summary>
+            <div class="fine-group">
+              <label for="position-display">显示屏</label>
+              <select id="position-display" aria-label="显示屏"></select>
+            </div>
+            <div class="position-grid" role="group" aria-label="九点方位">
+              <button type="button" data-anchor="tl">左上</button><button type="button" data-anchor="tc">上中</button><button type="button" data-anchor="tr">右上</button>
+              <button type="button" data-anchor="cl">左中</button><button type="button" data-anchor="cc">正中</button><button type="button" data-anchor="cr">右中</button>
+              <button type="button" data-anchor="bl">左下</button><button type="button" data-anchor="bc">下中</button><button type="button" data-anchor="br">右下</button>
+            </div>
+            <div class="position-steps" role="group" aria-label="单步微调">
+              <button type="button" data-step="left" aria-label="向左">←</button>
+              <button type="button" data-step="up" aria-label="向上">↑</button>
+              <button type="button" data-step="down" aria-label="向下">↓</button>
+              <button type="button" data-step="right" aria-label="向右">→</button>
+              <button type="button" id="position-undo">撤回</button>
+              <span class="sub-note">一步 8 px；按住 Shift 为 1 px</span>
+            </div>
+            <p id="position-note" class="sub-note" role="status"></p>
+          </details>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="rest" aria-labelledby="tab-rest" hidden>
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>视线与跟随</h2>
+            <p>控制角色是否追随鼠标，以及视线和头部转动的幅度。</p>
+          </div>
+          <label class="row" for="followCursor">
+            <span>跟随鼠标</span><input id="followCursor" name="followCursor" type="checkbox" role="switch" aria-controls="gazeMode eyeFollow headFollow">
+          </label>
+          <label class="row" for="gazeMode">
+            <span>跟随范围</span>
+            <select id="gazeMode" name="gazeMode"><option value="screen">整个屏幕</option><option value="window">仅角色窗口</option></select>
+          </label>
+          <label class="range" for="eyeFollow">
+            <span>视线跟随</span>
+            <input id="eyeFollow" name="eyeFollow" type="range" min="0" max="100" step="5" value="100">
+            <output id="eyeFollow-value" for="eyeFollow">100%</output>
+          </label>
+          <label class="range" for="headFollow">
+            <span>头部跟随</span>
+            <input id="headFollow" name="headFollow" type="range" min="0" max="100" step="5" value="100">
+            <output id="headFollow-value" for="headFollow">100%</output>
+          </label>
+          <p id="gaze-mode-note" class="info-strip">电脑任意位置模式下暂不启用鼠标视线跟随。</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>睡眠与性能</h2>
+            <p>空闲后自动休息，或在省电场景降低动画帧率。</p>
+          </div>
+          <label class="row" for="sleepMinutes">
+            <span>自动睡眠</span>
+            <select id="sleepMinutes" name="sleepMinutes"><option value="0">关闭</option><option value="1">1 分钟后</option><option value="3">3 分钟后</option><option value="5">5 分钟后</option><option value="10">10 分钟后</option></select>
+          </label>
+          <label class="row" for="animationMode">
+            <span>动画帧率</span>
+            <select id="animationMode" name="animationMode"><option value="balanced">流畅 · 最高 60 帧</option><option value="low">省电 · 15 帧</option><option value="auto">随电源调整</option></select>
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>安静与勿扰</h2>
+            <p>在专注或固定时段暂停会话动作与气泡，不改变角色设置。</p>
+          </div>
+          <label class="row" for="quietMode">
+            <span>定时安静</span>
+            <select id="quietMode" name="quietMode"><option value="off">不安排</option><option value="weekdays">仅工作日</option><option value="daily">每天</option></select>
+          </label>
+          <label class="row" for="quietFrom"><span>开始时间</span><input id="quietFrom" name="quietFrom" type="time" value="22:00" required></label>
+          <label class="row" for="quietTo"><span>结束时间</span><input id="quietTo" name="quietTo" type="time" value="07:00" required></label>
+          <label class="row" for="quietOnFocus">
+            <span>专注时自动安静</span><input id="quietOnFocus" name="quietOnFocus" type="checkbox" role="switch">
+          </label>
+          <button type="button" class="link" id="quiet-override">本时段暂时恢复</button>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="react" aria-labelledby="tab-react" hidden>
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>动作与声音</h2>
+            <p>决定点击头部、身体和玉饰时，角色给出怎样的动作与声音。</p>
+          </div>
+          <label class="row" for="tapStyle">
+            <span>点击回应</span>
+            <select id="tapStyle" name="tapStyle"><option value="calm">克制</option><option value="balanced">默认</option><option value="lively">活泼</option></select>
+          </label>
+          <p id="tap-style-note" class="info-strip"></p>
+          <details id="tap-preferences" class="fine-card">
+            <summary>选择要保留的动作</summary>
+            <div class="tap-pref-grid" id="tap-pref-grid"></div>
+          </details>
+          <details id="tap-audio" class="fine-card">
+            <summary>点击短音</summary>
+            <label class="row" for="tapAudio"><span>播放原创轻弦声</span><input id="tapAudio" name="tapAudio" type="checkbox" role="switch"></label>
+            <label class="range" for="tapVolume">
+              <span>短音音量</span>
+              <input id="tapVolume" name="tapVolume" type="range" min="0" max="100" value="25">
+              <output id="tapVolume-value" for="tapVolume">25%</output>
+            </label>
+          </details>
+          <button type="button" class="link" id="desktop-touch-open">键盘互动 · DSH 窗口内</button>
+          <div class="qx-touch-controls" id="desktop-touch" hidden></div>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>会话反馈</h2>
+            <p>只接收思考与完成状态，用于切换动作和气泡，不读取聊天正文。</p>
+          </div>
+          <label class="row" for="agentReactions">
+            <span>会话反应</span><input id="agentReactions" name="agentReactions" type="checkbox" role="switch" aria-controls="thinkingFeedback completionFeedback">
+          </label>
+          <label class="row" for="thinkingFeedback"><span>思考反馈</span><input id="thinkingFeedback" name="thinkingFeedback" type="checkbox" role="switch"></label>
+          <label class="row" for="completionFeedback"><span>完成反馈</span><input id="completionFeedback" name="completionFeedback" type="checkbox" role="switch"></label>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>动作预览</h2>
+            <p>点击按钮，在左侧立即预览，不会写入角色设置。</p>
+          </div>
+          <fieldset id="gestures">
+            <legend class="sr-only">动作预览</legend>
+            <div class="gestures">
+              <button type="button" data-motion="Greeting"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M7 12L4 7Q2 4 5 4L9 9L7 3Q7 0 9 2L12 8L12 3Q13 1 15 3L16 10L17 7Q19 5 19 8L20 14C20 21 12 24 7 19L3 15Q1 12 4 12L8 15"/></svg>招手</button>
+              <button type="button" data-motion="Blink"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M2 9Q12 21 22 9M7 14L5 17M12 15V18M17 14L19 17"/></svg>眨眼</button>
+              <button type="button" data-motion="Nod"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 6L12 13L19 6M5 12L12 19L19 12"/></svg>点头</button>
+              <button type="button" data-motion="Shake"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M8 6L2 12L8 18M16 6L22 12L16 18M3 12H21"/></svg>摇头</button>
+              <button type="button" data-motion="head"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M4 17Q12 6 20 17M8 18V19M16 18V19M6 9C-1 5 7 1 9 5C13 1 17 6 9 10Z"/></svg>摸头</button>
+              <button type="button" data-motion="Thinking"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 13Q1 13 2 8C2 5 4 3 8 4Q13 0 17 5Q23 4 22 10Q22 16 14 15H9M8 18A1.5 1.5 0 1 1 5 18A1.5 1.5 0 1 1 8 18ZM3 22H3.3"/></svg>思考</button>
+              <button type="button" data-motion="Complete"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M3 12L9 18L21 5M3 4H7M5 2V6M17 18H21M19 16V20"/></svg>完成</button>
+              <button type="button" data-motion="Talk"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M3 10V14M7 6V18M12 3V21M17 7V17M21 11V13"/></svg>说话</button>
+            </div>
+            <p id="motion-note" class="info-strip" hidden></p>
+          </fieldset>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="system" aria-labelledby="tab-system" hidden>
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>桌面窗口行为</h2>
+            <p>这些选项仅在“电脑任意位置”模式生效，由独立桌面宿主执行。</p>
+          </div>
+          <label class="row" for="autoHideFullscreen"><span>全屏时隐藏</span><input id="autoHideFullscreen" name="autoHideFullscreen" type="checkbox" role="switch"></label>
+          <label class="row" for="alwaysOnTop"><span>保持置顶</span><input id="alwaysOnTop" name="alwaysOnTop" type="checkbox" role="switch"></label>
+          <label class="row" for="startAtLogin"><span>开机启动</span><input id="startAtLogin" name="startAtLogin" type="checkbox" role="switch"></label>
+          <p id="desktop-capabilities-note" class="info-strip" role="status"></p>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-head">
+            <h2>视觉与预览</h2>
+            <p>控制预览光照与界面字体对比，不改变插件主题配色。</p>
+          </div>
+          <label class="row" for="sceneLight"><span>预览背景随时间变色</span><input id="sceneLight" name="sceneLight" type="checkbox" role="switch"></label>
+          <label class="row" for="styleMode">
+            <span>界面对比</span>
+            <select id="styleMode" name="styleMode"><option value="theme">形态配色</option><option value="contrast">清晰对比</option></select>
+          </label>
+        </div>
+
+        <details class="tool-card" id="comfort">
+          <summary><span>日常方案</span><small>保存或切换常用的大小、透明度与帧率组合</small></summary>
+          <label class="row" for="comfort-choice">
+            <span>方案</span>
+            <select id="comfort-choice"><option value="reading">阅读</option><option value="companion">陪伴</option></select>
+          </label>
+          <p id="comfort-diff" class="sub-note" role="status"></p>
+          <div class="tiny-actions">
+            <button type="button" id="comfort-apply">应用这组</button>
+            <button type="button" id="comfort-store">保存当前为这组</button>
+            <button type="button" id="comfort-undo">撤回</button>
+          </div>
+        </details>
+
+        <details class="tool-card" id="prefs-card">
+          <summary><span>迁移偏好卡</span><small>导出或导入外观与点击偏好</small></summary>
+          <p class="sub-note">只导出已应用的外观与点击选择，不包含位置、设备或开机启动。</p>
+          <div class="tool-inline">
+            <label class="pref-card-choice"><input type="checkbox" data-card-group="appearance" checked>外观</label>
+            <label class="pref-card-choice"><input type="checkbox" data-card-group="response" checked>点击回应</label>
+          </div>
+          <div class="tiny-actions">
+            <button type="button" id="pref-export">导出 JSON</button>
+            <label class="file-button" for="pref-import">导入预览<input id="pref-import" type="file" accept="application/json,.json"></label>
+          </div>
+          <ul id="pref-detail"></ul>
+          <div class="tiny-actions">
+            <button type="button" id="pref-stage" disabled>载入为草稿</button>
+            <button type="button" id="pref-discard" disabled>放弃导入</button>
+          </div>
+          <p id="pref-note" class="sub-note" role="status"></p>
+        </details>
+
+        <details class="tool-card" id="diagnostic">
+          <summary><span>离线自检</span><small>查看版本、形态与手势计数</small></summary>
+          <p class="sub-note">仅包含版本、形态、缩放档和手势计数，不读取聊天、窗口内容或坐标。</p>
+          <pre id="diagnostic-data" hidden></pre>
+          <div class="tiny-actions">
+            <button type="button" id="diagnostic-preview">查看</button>
+            <button type="button" id="diagnostic-export" disabled>另存 JSON</button>
+            <button type="button" id="diagnostic-clear">清空计数</button>
+          </div>
+        </details>
+
+        <details class="tool-card" id="about">
+          <summary><span>版本与本机存储</span><small>配置位置与隐私边界</small></summary>
+          <dl>
+            <dt>版本</dt><dd id="version"></dd>
+            <dt>配置目录</dt><dd id="location"></dd>
+          </dl>
+          <p class="sub-note">视线跟随只读取鼠标坐标，不记录轨迹；会话反应只接收思考与完成状态。</p>
+        </details>
+      </section>
+    </form>
+
+    <p id="preview-announcement" class="sr-only" aria-live="polite"></p>
+    <footer>
+      <button type="button" id="restore">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4V10H9"/></svg>恢复默认
+      </button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button type="button" id="discard-draft" hidden>放弃草稿</button>
+      <button type="submit" id="save" form="settings" disabled>应用设置</button>
+    </footer>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="question">
+    <form method="dialog">
+      <h2 id="question"></h2>
+      <p id="detail"></p>
+      <div>
+        <button value="cancel" autofocus>取消</button>
+        <button value="yes" id="accept"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

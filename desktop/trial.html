@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>清宵 · 试用小屋</title>
+  <link rel="stylesheet" href="/qx-pet/trial.css">
+  <link rel="stylesheet" href="/qx-pet/select-control.css">
+  <script src="/qx-pet/trial-bridge.js"></script>
+  <script type="module" src="/qx-pet/trial.js"></script>
+</head>
+<body data-trial-form="base">
+  <header>
+    <div class="trial-title">
+      <h1>试用小屋</h1>
+      <p>普通试用不会改动桌面上的桌宠，关闭小屋即丢弃。</p>
+    </div>
+    <button type="button" id="close" aria-label="关闭试用小屋" title="关闭试用小屋">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </header>
+  <main>
+    <section class="stage-shell" aria-label="试用场地">
+      <div class="studio-lanes" id="studio-lanes">
+        <div class="stage" id="stage" data-surface="light" aria-busy="true">
+          <span class="stage-note" aria-hidden="true">点一下角色，或拖到别处</span>
+          <iframe id="model" title="角色试用场地" tabindex="-1" allow="clipboard-read 'none'; clipboard-write 'none'"></iframe>
+          <p id="stage-status" class="stage-status" role="status">正在准备角色…</p>
+        </div>
+        <div class="stage" id="guest-stage" data-surface="light" hidden>
+          <span class="stage-note" aria-hidden="true">来客</span>
+          <iframe id="guest-model" title="来客独立试用场地" tabindex="-1" allow="clipboard-read 'none'; clipboard-write 'none'"></iframe>
+        </div>
+      </div>
+      <div class="stage-footer"><span id="surface-name">亮底</span><span id="stage-size"></span></div>
+    </section>
+    <aside aria-label="试用设置">
+      <div class="tools-group-label"><span>基础设置</span><small>外观、底色与互动</small></div>
+      <section class="trial-card side-card">
+        <h2 class="card-title">试用外观</h2>
+        <div class="tool-body">
+          <label class="row" for="form"><span class="field-label">形态</span>
+            <select id="form">
+              <option value="base">基础形态</option><option value="heart-demon">心魔</option><option value="ephemeral">昙体仙身</option>
+            </select>
+          </label>
+          <div class="field-block">
+            <div class="range-head"><label for="height">大小</label><output id="height-value" for="height">200 px</output></div>
+            <input type="range" id="height" min="120" max="400" step="1" value="200">
+          </div>
+          <div class="row quick-size-row"><span class="field-label">快捷大小</span>
+            <div class="sizes segmented-choices" role="group" aria-label="快速设置试用大小">
+              <button type="button" data-size="120">120</button><button type="button" data-size="200">200</button><button type="button" data-size="400">400</button>
+            </div>
+          </div>
+          <div class="field-block">
+            <span class="field-label">场地底色</span>
+            <div class="surface segmented-choices" role="radiogroup" aria-label="试用场地底色">
+              <label><input type="radio" name="surface" value="light" checked><span>亮底</span></label>
+              <label><input type="radio" name="surface" value="dark"><span>暗底</span></label>
+              <label><input type="radio" name="surface" value="glass"><span>半透</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trial-card side-card">
+        <h2 class="card-title">试用互动</h2>
+        <div class="tool-body">
+          <div class="action-row">
+            <button type="button" id="sleep">让她休息</button>
+            <button type="button" id="touch-open">键盘互动</button>
+          </div>
+          <div class="qx-touch-controls" id="trial-touch" hidden></div>
+        </div>
+      </section>
+
+      <div class="trial-card side-actions">
+        <div class="tool-body side-actions-body">
+          <button type="button" id="reset">重置小屋</button>
+          <span id="note" role="status" class="side-note"></span>
+        </div>
+      </div>
+
+      <div class="tools-group-label"><span>体验工具</span><small>拍摄、排练与来客</small></div>
+      <details id="album-fold" class="trial-card trial-tools" name="trial-tool">
+        <summary>角色定格与短片</summary>
+        <div class="tool-body">
+          <p class="tool-help">只拍小屋里的角色。保存和分享前请确认角色素材的使用权。</p>
+          <section class="tool-group" aria-label="透明定格">
+            <div class="group-heading"><h3>透明定格</h3><small>当前形态 · PNG</small></div>
+            <div class="action-row"><button type="button" id="album-shot" class="btn-primary">拍透明定格</button></div>
+          </section>
+          <section class="tool-group" aria-label="短片录制">
+            <div class="group-heading"><h3>短片录制</h3><small>约 3 秒</small></div>
+            <label class="row" for="album-gesture"><span class="field-label">手势</span><select id="album-gesture"><option value="spring">全身轻弹</option><option value="glance">回看</option><option value="nod">轻点头</option></select></label>
+            <div class="action-row"><button type="button" id="album-record">录制 3 秒</button><button type="button" id="album-stop" disabled>取消录制</button></div>
+          </section>
+          <section class="tool-group" aria-label="本次相册">
+            <div class="group-heading"><h3>本次相册</h3><small>未保存前只留在小屋内</small></div>
+            <p id="album-empty" class="empty-state">还没有拍下内容，先拍一张定格或录一段短片。</p>
+            <div id="album-content" hidden>
+              <label class="row" for="album-list"><span class="field-label">选择项</span><select id="album-list"></select></label>
+              <div class="media-preview">
+                <img id="album-photo" alt="角色定格缩略图" hidden>
+                <video id="album-video" aria-label="角色短循环预览" controls preload="metadata" hidden></video>
+              </div>
+              <div class="action-row"><button type="button" id="album-save" disabled>另存选择</button></div>
+            </div>
+            <p id="album-note" role="status" class="status-line"></p>
+          </section>
+        </div>
+      </details>
+
+      <details id="scene-fold" class="trial-card trial-tools" name="trial-tool">
+        <summary>小屋场景与动作</summary>
+        <div class="tool-body">
+          <p class="tool-help">只调整本次试用场地，不改桌面上的桌宠偏好。</p>
+          <div class="check-list">
+            <label class="trial-check"><input id="trial-light" type="checkbox">随本地时间改变底色</label>
+            <label class="trial-check"><input id="trial-hit" type="checkbox">显示真实触点</label>
+            <label class="trial-check"><input id="trial-lock" type="checkbox">只在小屋试锁定</label>
+          </div>
+          <p id="trial-hit-note" class="hint-line" hidden></p>
+          <div class="action-row">
+            <button type="button" id="trial-sleeve">靠右沿理袖</button><button type="button" id="trial-scroll">试袖间小卷</button>
+          </div>
+          <p id="trial-scene-note" role="status" class="status-line"></p>
+        </div>
+      </details>
+
+      <details id="rehearsal-fold" class="trial-card trial-tools" name="trial-tool">
+        <summary>小屋排练</summary>
+        <div class="tool-body">
+          <section class="tool-group" aria-label="节拍编排">
+            <div class="group-heading"><h3>节拍编排</h3><small>选择拍数与动作</small></div>
+            <label class="row" for="rehearsal-count"><span class="field-label">拍数</span><select id="rehearsal-count"><option value="2">两拍</option><option value="3">三拍</option></select></label>
+            <label class="row" for="rehearsal-beat1"><span class="field-label">第一拍</span><select id="rehearsal-beat1" data-beat="1"></select></label>
+            <label class="row" for="rehearsal-beat2"><span class="field-label">第二拍</span><select id="rehearsal-beat2" data-beat="2"></select></label>
+            <label class="row" for="rehearsal-beat3" hidden><span class="field-label">第三拍</span><select id="rehearsal-beat3" data-beat="3"></select></label>
+            <div class="action-row"><button type="button" id="rehearsal-go" class="btn-primary">排练一次</button><button type="button" id="rehearsal-stop" disabled>停止</button></div>
+            <p id="rehearsal-note" role="status" class="status-line metric-line"></p>
+          </section>
+          <section class="tool-group" aria-label="观察记录">
+            <div class="group-heading"><h3>观察记录</h3><small>排练完成后可保存</small></div>
+            <label class="trial-entry" for="rehearsal-text"><span class="field-label">备注</span><textarea id="rehearsal-text" maxlength="180" rows="2"></textarea></label>
+            <div class="action-row"><button type="button" id="rehearsal-save" disabled>另存观察</button></div>
+          </section>
+        </div>
+      </details>
+
+      <details id="guest-fold" class="trial-card trial-tools" name="trial-tool">
+        <summary>请一位来客</summary>
+        <div class="tool-body">
+          <p class="tool-help">只用自己的本项目形态。主角色之外最多再请一位，关窗即收起。</p>
+          <label class="row" for="guest-form"><span class="field-label">选择形态</span><select id="guest-form"><option value="base">基础形态</option><option value="heart-demon">心魔</option><option value="ephemeral">昙体仙身</option></select></label>
+          <div class="action-row"><button type="button" id="guest-open" class="btn-primary">请进小屋</button><button type="button" id="guest-close" disabled>送别来客</button></div>
+          <p id="guest-note" role="status" class="status-line"></p>
+        </div>
+      </details>
+
+      <div class="tools-group-label"><span>桌面工具</span><small>动作包与临时位置</small></div>
+      <details id="pack-fold" class="trial-card trial-tools" name="trial-tool">
+        <summary>本地动作包</summary>
+        <div class="tool-body">
+          <p class="tool-help">只收声明式 JSON，不读取远程地址或执行脚本。</p>
+          <section class="tool-group" aria-label="导入动作包">
+            <div class="group-heading"><h3>导入动作包</h3><small>单个文件 ≤ 9 KB</small></div>
+            <div class="pack-import-row">
+              <label class="file-button" for="pack-file">选择 JSON 文件<input id="pack-file" type="file" accept="application/json,.json"></label>
+              <button type="button" id="pack-sample">试样例</button>
+            </div>
+            <div id="pack-moves"></div>
+            <div class="action-row"><button type="button" id="pack-confirm" class="btn-primary" disabled>启用到桌面</button></div>
+            <p id="pack-info" role="status" class="status-line"></p>
+          </section>
+          <section class="tool-group" aria-label="已保存动作包">
+            <div class="group-heading"><h3>已保存动作包</h3><small>选择后启用或移除</small></div>
+            <p id="pack-empty" class="empty-state">还没有已保存的动作包。</p>
+            <div class="saved-pack-controls" id="pack-saved" hidden>
+              <label class="row" for="pack-library"><span class="field-label">已保存</span><select id="pack-library"></select></label>
+              <div class="action-row action-row-three">
+                <button type="button" id="pack-use" disabled>启用选择</button>
+                <button type="button" id="pack-turn-off" disabled>暂停启用</button>
+                <button type="button" id="pack-remove" disabled>移除选择</button>
+              </div>
+              <p id="pack-current" class="status-line"></p>
+            </div>
+          </section>
+        </div>
+      </details>
+
+      <details id="avoid-fold" class="trial-card trial-tools" name="trial-tool" data-available="false">
+        <summary>桌面临时避让</summary>
+        <div class="tool-body">
+          <p class="tool-help">在示意屏上框出想保留的区域。确认后只临时移动，可随时恢复。</p>
+          <div class="avoid-controls">
+            <label class="row" for="avoid-screen"><span class="field-label">屏幕</span><select id="avoid-screen"></select></label>
+            <p class="control-hint">拖动画出区域；方向键移动，Shift + 方向键调整大小。</p>
+            <div id="avoid-map" tabindex="0" role="group" aria-label="屏幕区域示意，拖画或按方向键，Shift 加方向键改大小"><i id="avoid-zone" hidden></i></div>
+            <label class="row" for="avoid-duration"><span class="field-label">时限</span><select id="avoid-duration"><option value="ten">10 分钟</option><option value="session">本次退出前</option></select></label>
+            <div class="action-row"><button type="button" id="avoid-preview" disabled>预览落点</button><button type="button" id="avoid-apply" class="btn-primary" disabled>开始避让</button></div>
+            <div class="action-row"><button type="button" id="avoid-cancel" disabled>结束避让</button></div>
+          </div>
+          <p id="avoid-note" role="status" class="status-line"></p>
+        </div>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
+

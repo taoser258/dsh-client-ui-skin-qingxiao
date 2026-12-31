@@ -1,0 +1,237 @@
+/* Shared moon-paper dropdown used by the settings modal and trial room. */
+.qx-select {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  min-width: 6rem;
+  max-width: min(68%, 16rem);
+  height: 36px;
+  color: var(--jade, #116f69);
+  font: inherit;
+  vertical-align: middle;
+}
+.qx-select-display {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45em;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+  padding: 0 5px 0 9px;
+  pointer-events: none;
+  border: 1px solid var(--line, rgba(31, 91, 96, .16));
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(255, 255, 255, .46);
+  transition: background-color .15s, border-color .15s;
+}
+.qx-select-value {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--jade, #116f69);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qx-select-chevron {
+  flex: none;
+  width: .48em;
+  height: .48em;
+  margin: -.28em 2px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.65px 1.65px 0;
+  transform: rotate(45deg);
+  transition: transform .16s;
+}
+.qx-select[data-open="true"] .qx-select-chevron { transform: translateY(.18em) rotate(225deg); }
+.qx-select:not([data-disabled="true"]):hover .qx-select-display,
+.qx-select[data-open="true"] .qx-select-display {
+  border-color: color-mix(in srgb, var(--jade, #116f69) 18%, transparent);
+  background: color-mix(in srgb, var(--jade, #116f69) 7%, transparent);
+}
+.qx-select:focus-within .qx-select-display {
+  outline: 2px solid var(--jade, #116f69);
+  outline-offset: 2px;
+}
+.qx-select[data-disabled="true"] { opacity: .5; }
+.qx-select-placeholder .qx-select-value { color: var(--sub, #516b73); font-weight: 500; }
+.qx-select > select.qx-select-native {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+}
+.qx-select[data-disabled="true"] > select.qx-select-native { cursor: default; }
+
+.qx-select-popup {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink, #173b49);
+  font: 13px/1.45 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  border: 1px solid color-mix(in srgb, var(--jade, #116f69) 24%, transparent);
+  border-block-start: 2px solid var(--gold, #b58b4f);
+  border-radius: 14px;
+  background:
+    linear-gradient(148deg, rgba(253, 255, 254, .97), rgba(239, 247, 245, .94)),
+    var(--paper, #f7faf9);
+  box-shadow:
+    0 18px 44px rgba(14, 52, 67, .22),
+    0 4px 12px rgba(14, 52, 67, .1),
+    inset 0 1px 0 rgba(255, 255, 255, .96);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--jade, #116f69) 35%, transparent) transparent;
+}
+.qx-select-popup[data-placement="top"] {
+  border-block-start: 1px solid color-mix(in srgb, var(--jade, #116f69) 24%, transparent);
+  border-block-end: 2px solid var(--gold, #b58b4f);
+}
+.qx-select-popup::-webkit-scrollbar { width: 7px; }
+.qx-select-popup::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--jade, #116f69) 35%, transparent);
+  background-clip: padding-box;
+}
+.qx-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 9px;
+  color: var(--ink, #173b49);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: color .12s, background-color .12s, border-color .12s;
+}
+.qx-select-option:hover,
+.qx-select-option.is-active {
+  color: var(--deep, #123f4e);
+  border-color: color-mix(in srgb, var(--jade, #116f69) 14%, transparent);
+  background: color-mix(in srgb, var(--jade, #116f69) 7%, transparent);
+}
+.qx-select-option[aria-selected="true"] {
+  color: var(--jade, #116f69);
+  font-weight: 650;
+  background: color-mix(in srgb, var(--jade, #116f69) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--jade, #116f69);
+}
+.qx-select-option[aria-disabled="true"] {
+  opacity: .46;
+  cursor: default;
+  background: transparent;
+}
+.qx-select-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qx-select-option-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 1px;
+  color: var(--jade, #116f69);
+  font: 700 14px/1 "Microsoft YaHei UI", sans-serif;
+}
+.qx-select-option-mark::before {
+  content: "✓";
+  transform: translateY(-.02em);
+}
+.qx-select-empty {
+  padding: 13px 11px;
+  color: var(--sub, #516b73);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.file-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 35px;
+  padding: 6px 11px;
+  color: var(--deep, #123f4e);
+  font: 600 13px/1.35 "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--line, rgba(31, 91, 96, .16));
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(255, 255, 255, .68);
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+.file-button:hover {
+  color: var(--jade, #116f69);
+  border-color: color-mix(in srgb, var(--jade, #116f69) 38%, transparent);
+  background: #fff;
+}
+.file-button:has(input:focus-visible) {
+  outline: 2px solid var(--jade, #116f69);
+  outline-offset: 2px;
+}
+.file-button input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#settings .row .qx-select { max-width: min(64%, 15rem); }
+#settings .fine-group .qx-select { max-width: 62%; min-width: 7.5rem; }
+body .qx-select-popup { color-scheme: light; }
+
+@media (max-width: 480px) {
+  .qx-select { max-width: 66%; min-width: 5.25rem; }
+  .qx-select-display { padding-inline: 5px 4px; }
+  .qx-select-popup { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-select-display, .qx-select-chevron, .qx-select-option { transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .qx-select-popup {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--paper, #f7faf9);
+  }
+}
+@media (forced-colors: active) {
+  .qx-select-display { color: CanvasText; border-color: CanvasText; background: Canvas; }
+  .qx-select:focus-within .qx-select-display { outline-color: Highlight; }
+  .qx-select-popup {
+    color: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .qx-select-option[aria-selected="true"], .qx-select-option.is-active { outline: 2px solid Highlight; }
+  .qx-select-option-mark { color: Highlight; forced-color-adjust: none; }
+}

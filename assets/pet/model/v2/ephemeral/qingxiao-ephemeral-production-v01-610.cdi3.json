@@ -1,0 +1,407 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroupFace",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroupFace",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroupFace",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroupEyes",
+			"Name": "左眼开合"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroupEyes",
+			"Name": "右眼开合"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroupEyes",
+			"Name": "眼球 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroupEyes",
+			"Name": "眼球 Y"
+		},
+		{
+			"Id": "ParamEyeBallForm",
+			"GroupId": "ParamGroupEyes",
+			"Name": "果冻眼"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroupEyes",
+			"Name": "左眼微笑"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroupEyes",
+			"Name": "右眼微笑"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroupBrows",
+			"Name": "左眉 Y"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroupBrows",
+			"Name": "右眉 Y"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroupMouth",
+			"Name": "嘴型"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroupMouth",
+			"Name": "嘴巴开合"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroupBody",
+			"Name": "身体角度 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroupBody",
+			"Name": "身体角度 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroupBody",
+			"Name": "身体角度 Z"
+		},
+		{
+			"Id": "ParamBodyLean",
+			"GroupId": "ParamGroupBody",
+			"Name": "身体前后倾"
+		},
+		{
+			"Id": "ParamProportion",
+			"GroupId": "ParamGroupBody",
+			"Name": "大小变（头身比）"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroupBody",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "modifier:QxHairFront:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "前发动态"
+		},
+		{
+			"Id": "modifier:QxHairFront:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "前发动态"
+		},
+		{
+			"Id": "modifier:QxHairSides:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "侧发动态"
+		},
+		{
+			"Id": "modifier:QxHairSides:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "侧发动态"
+		},
+		{
+			"Id": "modifier:QxHairBack:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "后发动态"
+		},
+		{
+			"Id": "modifier:QxHairBack:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "后发动态"
+		},
+		{
+			"Id": "modifier:QxRibbon:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "环身飘带"
+		},
+		{
+			"Id": "modifier:QxRibbon:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "环身飘带"
+		},
+		{
+			"Id": "modifier:QxSkirt:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "裙摆动态"
+		},
+		{
+			"Id": "modifier:QxSkirt:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "裙摆动态"
+		},
+		{
+			"Id": "modifier:QxTrain:7377696e673a6c61746572616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "前后长摆"
+		},
+		{
+			"Id": "modifier:QxTrain:7377696e673a766572746963616c3a30",
+			"GroupId": "ParamGroupPhysics",
+			"Name": "前后长摆"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroupFace",
+			"GroupId": "",
+			"Name": "面部"
+		},
+		{
+			"Id": "ParamGroupEyes",
+			"GroupId": "",
+			"Name": "眼睛"
+		},
+		{
+			"Id": "ParamGroupBrows",
+			"GroupId": "",
+			"Name": "眉毛"
+		},
+		{
+			"Id": "ParamGroupMouth",
+			"GroupId": "",
+			"Name": "嘴巴"
+		},
+		{
+			"Id": "ParamGroupBody",
+			"GroupId": "",
+			"Name": "身体"
+		},
+		{
+			"Id": "ParamGroupPhysics",
+			"GroupId": "",
+			"Name": "物理"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "modifier:m1:7368617265642f706172743a5061727448656164",
+			"Name": "头部"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a5061727446616365",
+			"Name": "面部"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a50617274426f6479",
+			"Name": "身体"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a506172744865616441636365737",
+			"Name": "头部附件"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a506172744861697246726f6e74",
+			"Name": "前发"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a506172744578747261",
+			"Name": "附加物"
+		},
+		{
+			"Id": "modifier:m1:7368617265642f706172743a50617274486169724261636b",
+			"Name": "后发"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"ParamEyeBallX",
+			"ParamEyeBallY"
+		],
+		[
+			"ParamAngleX",
+			"ParamAngleY"
+		],
+		[
+			"ParamBodyAngleX",
+			"ParamBodyAngleY"
+		]
+	],
+	"Drawables": [
+		{
+			"Id": "ArtMeshEyeCloseR",
+			"Name": "eye close-r"
+		},
+		{
+			"Id": "ArtMeshEyeCloseL",
+			"Name": "eye close-l"
+		},
+		{
+			"Id": "ArtMeshIridesR",
+			"Name": "irides-r"
+		},
+		{
+			"Id": "ArtMeshIridesL",
+			"Name": "irides-l"
+		},
+		{
+			"Id": "ArtMeshEyelashR",
+			"Name": "eyelash-r"
+		},
+		{
+			"Id": "ArtMeshEyelashL",
+			"Name": "eyelash-l"
+		},
+		{
+			"Id": "ArtMeshEyewhiteR",
+			"Name": "eyewhite-r"
+		},
+		{
+			"Id": "ArtMeshEyewhiteL",
+			"Name": "eyewhite-l"
+		},
+		{
+			"Id": "ArtMeshEyebrowR",
+			"Name": "eyebrow-r"
+		},
+		{
+			"Id": "ArtMeshEyebrowL",
+			"Name": "eyebrow-l"
+		},
+		{
+			"Id": "ArtMeshMouthClose",
+			"Name": "mouth closed"
+		},
+		{
+			"Id": "ArtMeshHeadwearR",
+			"Name": "headwear horn-r"
+		},
+		{
+			"Id": "ArtMeshHeadwearL",
+			"Name": "headwear horn-l"
+		},
+		{
+			"Id": "ArtMeshEarwearR",
+			"Name": "earwear-r"
+		},
+		{
+			"Id": "ArtMeshEarwearL",
+			"Name": "earwear-l"
+		},
+		{
+			"Id": "ArtMeshFace",
+			"Name": "face"
+		},
+		{
+			"Id": "ArtMeshFrontHair",
+			"Name": "front hair bangs"
+		},
+		{
+			"Id": "ArtMeshFrontHairR",
+			"Name": "front hair side-r"
+		},
+		{
+			"Id": "ArtMeshFrontHairL",
+			"Name": "front hair side-l"
+		},
+		{
+			"Id": "ArtMeshObjects",
+			"Name": "objects hip-clasp"
+		},
+		{
+			"Id": "ArtMeshHandwearR",
+			"Name": "arm-r"
+		},
+		{
+			"Id": "ArtMeshHandwearL",
+			"Name": "arm-l"
+		},
+		{
+			"Id": "ArtMeshTopwearR",
+			"Name": "topwear sleeve-r"
+		},
+		{
+			"Id": "ArtMeshTopwearL",
+			"Name": "topwear sleeve-l"
+		},
+		{
+			"Id": "ArtMeshTopwear",
+			"Name": "topwear bodice"
+		},
+		{
+			"Id": "ArtMeshBottomwear",
+			"Name": "bottomwear skirt-front"
+		},
+		{
+			"Id": "ArtMeshBottomwear2",
+			"Name": "bottomwear skirt-back"
+		},
+		{
+			"Id": "ArtMeshBottomwear3",
+			"Name": "bottomwear belt-blue train"
+		},
+		{
+			"Id": "ArtMeshBottomwear4",
+			"Name": "bottomwear train-white"
+		},
+		{
+			"Id": "ArtMeshLegwearR",
+			"Name": "legwear-r"
+		},
+		{
+			"Id": "ArtMeshLegwearL",
+			"Name": "legwear-l"
+		},
+		{
+			"Id": "ArtMeshFootwearR",
+			"Name": "footwear-r"
+		},
+		{
+			"Id": "ArtMeshFootwearL",
+			"Name": "footwear-l"
+		},
+		{
+			"Id": "ArtMeshBackHair",
+			"Name": "back hair sway"
+		},
+		{
+			"Id": "ArtMeshObjects2",
+			"Name": "objects ribbon"
+		},
+		{
+			"Id": "ArtMeshLegwear",
+			"Name": "legwear detail"
+		},
+		{
+			"Id": "ArtMeshBottomwear5",
+			"Name": "bottomwear detail"
+		},
+		{
+			"Id": "ArtMeshTopwear2",
+			"Name": "topwear detail"
+		},
+		{
+			"Id": "ArtMeshBackHair2",
+			"Name": "back hair detail"
+		},
+		{
+			"Id": "ArtMeshHeadwear",
+			"Name": "headwear detail"
+		},
+		{
+			"Id": "ArtMeshTopwear3",
+			"Name": "topwear head-backing"
+		}
+	]
+}

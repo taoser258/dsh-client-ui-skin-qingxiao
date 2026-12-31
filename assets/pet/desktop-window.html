@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>清宵桌宠</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: transparent !important; overflow: hidden; }
+  </style>
+  <script>
+    window.__QINGXIAO_DESKTOP_WINDOW__ = true;
+    window.__QINGXIAO_PET_HIT_TEST_SCREEN__ = function(x, y) {
+      var scale = window.devicePixelRatio || 1;
+      return typeof window.__QINGXIAO_PET_HIT_TEST__ === 'function'
+        && window.__QINGXIAO_PET_HIT_TEST__(x / scale, y / scale) === true;
+    };
+  </script>
+  <script src="/qx-pet/assets/pet.js" defer></script>
+</head>
+<body></body>
+</html>

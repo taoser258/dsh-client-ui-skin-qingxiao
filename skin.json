@@ -3,8 +3,8 @@
   "name": "清宵 · 弦凝清霄",
   "nameEn": "Qingxiao · Strings of the Clear Sky",
   "author": "taoser",
-  "tagline": "冰蓝青碧配色 · 月白玻璃面板 · 剑气流光装饰 · 弦剑剑仙氛围",
-  "description": "《鸣潮》清宵主题皮肤：以冰蓝、青碧、月白、玄夜蓝构成清冷剑仙调色板，以鎏金与剑气流光作为装饰母题。qx 默认背景可随时在设置面板中更换，遮罩浓度与文字对比增强保证任何背景下文字清晰可读。亮色模式映射月白庭院的清昼氛围，暗色模式映射玄夜剑鸣的深夜氛围。",
+  "tagline": "清宵主题皮肤 · 三形态 Live2D 桌宠 · 双显示模式 · 月白玻璃面板",
+  "description": "《鸣潮》清宵主题皮肤与桌宠融合包：以冰蓝、青碧、月白、玄夜蓝构成清冷剑仙调色板，以鎏金与剑气流光作为装饰母题；同时提供基础、心魔、昙体仙身三形态 Live2D 桌宠、点击与会话反馈、DSH 窗口内/电脑任意位置双显示模式、完整设置页和试用小屋。",
   "tags": [
     "anime",
     "wuthering-waves",
@@ -13,7 +13,9 @@
     "cyan",
     "ice-blue",
     "gold",
-    "sword-immortal"
+    "sword-immortal",
+    "live2d",
+    "desktop-pet"
   ],
   "accent": "#56C8C0",
   "bodyAttr": "data-dsh-qingxiao",
